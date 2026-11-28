@@ -77,13 +77,22 @@ package StakeholderDefinitions {
         other;
     }
 
-    enum def ITPlatformKind {
+    enum def ITPlatformKind :> ToolInformation {
         notion; // Notion
         slackDiscord; // Slack / Discord
         googleWorkspace; // Google Workspace
         github; // GitHub
-        seLabsAI; // SE-Labs AI
+        seLabsAI {
+            :>> toolManualLocation =
+                "https://drive.google.com/drive/folders/149WpxFVT-m7VOqgkRoVimDHAlIpFnnq8?usp=drive_link"; // SE-Labs AI 매뉴얼 위치
+        }
+        ; // SE-Labs AI
         other;
+    }
+
+    attribute def ToolInformation {
+        attribute toolDetail : String [0..1];
+        attribute toolManualLocation : String [0..1];
     }
 
     enum def SecurityRuleKind {
