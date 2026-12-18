@@ -329,4 +329,51 @@ package SprintMeetings_2026_Q4 {
             :>> isImmediate = true;
         }
     }
+
+    // =========================================================================
+    // 5. 2026-12-18 4차 온라인 스프린트 미팅 Usage
+    // =========================================================================
+
+    action onlineMeeting4_20261218 : ChapterSprintMeeting {
+        in :>> mode = OnlineExchangeKind::onlineReview;
+
+        attribute :>> meetingDate : Iso8601DateTimeStructure {
+            :>> year = 2026;
+            :>> month = 12;
+            :>> day = 18;
+            :>> hour = 19;
+            :>> minute = 50;
+            :>> second = 0;
+            :>> hourOffset = 9; // KST 시차 (UTC+9)
+            :>> minuteOffset = 0;
+        }
+        :>> location = "온라인 화상 회의 (Google Meet) 및 SE-Labs AI 협업 공간";
+
+        // TODO: 회의록 발화자 중 '감사합니다' 계정의 실명을 확인하여 ChapterMembersDirectory 기준으로 추가 필요
+        ref :>> attendees = (
+            '이중윤', '추수호', '이수', '최성열', '최지원', '박홍석', '김다운', '김희재', '박승훈'
+        );
+
+        :>> keyDecisions = (
+            "운영 시나리오(OV)와 시스템 인터페이스 간 연계를 점검하고, 운영 효과성(Operational Effectiveness) 측정 및 외부 시스템 상호작용을 반영한 운영 요구사항(Operational Requirements)과 의사결정 지원(최소/최대 요청 조건 등) 반영 방향 검토",
+            "SELab.AI 내 HAH-SAM SoS 프로젝트를 대상으로 OV-5b 운영활동 모델(순차 프로세스 및 EFFBD)과 SV 관점(SV-10c 기능 흐름도, 시스템 컨텍스트 및 계층도: 시스템A-하부시스템1/2 및 외부시스템1) 간 구조적 일관성 및 추적성 모델링 시연·검토",
+            "DoDAF 다중 관점(OV, SV, SvcV, DIV, CV, PV, StdV 등) 기반의 엔지니어링 아키텍처 프레임워크와 파일럿 테스트 적용 방향 논의",
+            "AI 시대 개념설계 협업 방식(PDCA 기반 역할 재편: 사람은 Plan·Check로 과업·기준 제시 및 모델 검토·승인, AI는 Do·Act로 산출물 생성 및 승인 결과 반영)을 공유하고, SELab.AI 기준 모델(SSOT/ASOT)을 지시·확인의 단일 원본 매체로 활용하는 원칙 확인"
+        );
+
+        out item :>> producedArtifact : ChapterArtifact {
+            :>> title = "[Incose Korea Chapter] 4th Online Meeting (20261218) - 회의록";
+            ref :>> owner = '추수호';
+            :>> locationURL = "TBD"; // Google Drive 업로드 후 링크 업데이트 필요
+        }
+
+        // TODO: 첨부 회의록(Gemini Notes)의 Next steps 항목이 비어 있고 영문 STT 오인식이 많아
+        //       실제 합의된 차기(2027 Q1) Action Item 확인 후 아래 템플릿을 활성화하여 보완 필요
+        /* action ai1_tbd : ActionItemTask {
+         *     ref :>> owner = '추수호';
+         *     :>> taskDescription = "TBD";
+         *     :>> isImmediate = true;
+         * }
+         */
+    }
 } // package SprintMeetings_2026_Q4
